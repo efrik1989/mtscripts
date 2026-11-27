@@ -4,6 +4,7 @@ from strategies.str_trend import Strategy_Trend as Trend
 from strategies.str_ma_50 import Strategy_MA_50 as MA_50
 from strategies.str_macd import Strategy_MACD as MACD
 from strategies.str_intraday import Strategy_Intraday as Intraday
+from strategies.str_volatility import Strategy_Volatility as Volatility
 
 class Strategy(Enum):
     BB_RSI_45_18_close_BBM = BB(20, 45, 18, 'close', 'BBM')
@@ -49,5 +50,6 @@ class Strategy(Enum):
     TREND_20_52_22_close_close = Trend(20, 52, 22, 'close', 'close')
     TREND_20_52_20_close_close = Trend(20, 52, 20, 'close', 'close')
     INTRADAY_12_45_22 = Intraday(12, 45, 22, 'close', 'close')
+    VOL_20_18_35 = Volatility(20, 1.8, 0.0035, 'close', 'close')
     MA_50_RSI = MA_50(50)
     #MACD_RSI = MACD()

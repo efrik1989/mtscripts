@@ -1,62 +1,12 @@
 {
   "risk_settings": {
     "max_open_positions": 4,
-    "risk_per_trade_pct": 1.5,
+    "risk_per_trade_pct": 3.0,
     "max_deposit_share": 0.25
   },
   "portfolio": [
     {
-      "symbol": "MAGN",
-      "strategy": "TREND_20_52_22_close_close",
-      "timeframe": "D1",
-      "buy_sell": false,
-      "trailing_stop": "atr",
-      "dynamic_take_profit": false,
-      "range": 500,
-      "enabled": true
-    },
-    {
-      "symbol": "BSPB",
-      "strategy": "TREND_20_52_22_close_close",
-      "timeframe": "D1",
-      "buy_sell": false,
-      "trailing_stop": "atr",
-      "dynamic_take_profit": false,
-      "range": 500,
-      "enabled": true
-    },
-    {
-      "symbol": "LKOH",
-      "strategy": "TREND_20_52_22_close_close",
-      "timeframe": "D1",
-      "buy_sell": false,
-      "trailing_stop": "atr",
-      "dynamic_take_profit": false,
-      "range": 500,
-      "enabled": true
-    },
-    {
-      "symbol": "GMKN",
-      "strategy": "TREND_20_52_22_close_close",
-      "timeframe": "D1",
-      "buy_sell": false,
-      "trailing_stop": "atr",
-      "dynamic_take_profit": false,
-      "range": 500,
-      "enabled": true
-    },
-    {
-      "symbol": "SBER",
-      "strategy": "TREND_20_52_22_close_close",
-      "timeframe": "D1",
-      "buy_sell": false,
-      "trailing_stop": "atr",
-      "dynamic_take_profit": false,
-      "range": 500,
-      "enabled": true
-    },
-    {
-      "symbol": "PIKK",
+      "symbol": "NVTK",
       "strategy": "TREND_20_52_22_close_close",
       "timeframe": "D1",
       "buy_sell": false,
@@ -76,9 +26,39 @@
       "enabled": true
     },
     {
+      "symbol": "BSPB",
+      "strategy": "TREND_20_52_22_close_close",
+      "timeframe": "D1",
+      "buy_sell": false,
+      "trailing_stop": "atr",
+      "dynamic_take_profit": false,
+      "range": 500,
+      "enabled": true
+    },
+    {
+      "symbol": "MAGN",
+      "strategy": "TREND_20_52_22_close_close",
+      "timeframe": "D1",
+      "buy_sell": false,
+      "trailing_stop": "atr",
+      "dynamic_take_profit": false,
+      "range": 500,
+      "enabled": true
+    },
+    {
+      "symbol": "SBER",
+      "strategy": "TREND_20_52_22_close_close",
+      "timeframe": "H4",
+      "buy_sell": false,
+      "trailing_stop": "atr",
+      "dynamic_take_profit": false,
+      "range": 500,
+      "enabled": true
+    },
+    {
       "symbol": "BELU",
       "strategy": "TREND_20_52_22_close_close",
-      "timeframe": "D1",
+      "timeframe": "H4",
       "buy_sell": false,
       "trailing_stop": "atr",
       "dynamic_take_profit": false,
@@ -86,9 +66,9 @@
       "enabled": true
     },
     {
-      "symbol": "AFKS",
+      "symbol": "UGLD",
       "strategy": "TREND_20_52_22_close_close",
-      "timeframe": "D1",
+      "timeframe": "H4",
       "buy_sell": false,
       "trailing_stop": "atr",
       "dynamic_take_profit": false,
@@ -96,9 +76,9 @@
       "enabled": true
     },
     {
-      "symbol": "X5",
-      "strategy": "TREND_20_52_22_close_close",
-      "timeframe": "D1",
+      "symbol": "LKOH",
+      "strategy": "VOL_20_18_35",
+      "timeframe": "M15",
       "buy_sell": false,
       "trailing_stop": "atr",
       "dynamic_take_profit": false,
@@ -106,9 +86,49 @@
       "enabled": true
     },
     {
-      "symbol": "NVTK",
-      "strategy": "TREND_20_52_22_close_close",
-      "timeframe": "D1",
+      "symbol": "VKCO",
+      "strategy": "VOL_20_18_35",
+      "timeframe": "M15",
+      "buy_sell": false,
+      "trailing_stop": "atr",
+      "dynamic_take_profit": false,
+      "range": 500,
+      "enabled": true
+    },
+    {
+      "symbol": "PLZL",
+      "strategy": "VOL_20_18_35",
+      "timeframe": "M15",
+      "buy_sell": false,
+      "trailing_stop": "atr",
+      "dynamic_take_profit": false,
+      "range": 500,
+      "enabled": true
+    },
+    {
+      "symbol": "VTBR",
+      "strategy": "VOL_20_18_35",
+      "timeframe": "M15",
+      "buy_sell": false,
+      "trailing_stop": "atr",
+      "dynamic_take_profit": false,
+      "range": 500,
+      "enabled": true
+    },
+    {
+      "symbol": "GMKN",
+      "strategy": "VOL_20_18_35",
+      "timeframe": "M15",
+      "buy_sell": false,
+      "trailing_stop": "atr",
+      "dynamic_take_profit": false,
+      "range": 500,
+      "enabled": true
+    },
+    {
+      "symbol": "T",
+      "strategy": "VOL_20_18_35",
+      "timeframe": "M15",
       "buy_sell": false,
       "trailing_stop": "atr",
       "dynamic_take_profit": false,
@@ -180,6 +200,46 @@
       "strategy": "BB_RSI_36_17_close_BBU",
       "timeframe": "M15",
       "buy_sell": true,
+      "trailing_stop": "atr",
+      "dynamic_take_profit": false,
+      "range": 500,
+      "enabled": true
+    },
+    {
+      "symbol": "LSRG",
+      "strategy": "TREND_20_52_22_close_close",
+      "timeframe": "H4",
+      "buy_sell": false,
+      "trailing_stop": "atr",
+      "dynamic_take_profit": false,
+      "range": 500,
+      "enabled": true
+    },
+    {
+      "symbol": "MSNG",
+      "strategy": "TREND_20_52_22_close_close",
+      "timeframe": "H4",
+      "buy_sell": false,
+      "trailing_stop": "atr",
+      "dynamic_take_profit": false,
+      "range": 500,
+      "enabled": true
+    },
+    {
+      "symbol": "MTLR",
+      "strategy": "TREND_20_52_22_close_close",
+      "timeframe": "H4",
+      "buy_sell": false,
+      "trailing_stop": "atr",
+      "dynamic_take_profit": false,
+      "range": 500,
+      "enabled": true
+    },
+    {
+      "symbol": "RNFT",
+      "strategy": "TREND_20_52_22_close_close",
+      "timeframe": "H4",
+      "buy_sell": false,
       "trailing_stop": "atr",
       "dynamic_take_profit": false,
       "range": 500,

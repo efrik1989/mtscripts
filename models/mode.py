@@ -122,6 +122,8 @@ class Mode():
         """Метод обновления фрейма стратегиями"""
         try:    
                 frame = pd.concat([frame, last_bar_frame], ignore_index=True)
+                frame = frame.drop_duplicates(subset=['time'], keep='last').reset_index(drop=True)
+
                 frame = strategy.update_values(symbol, frame, last_bar_frame)
                 frame = strategy.update_strategy(frame)
                 strategy.sltp_startegy(frame)

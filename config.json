@@ -356,6 +356,16 @@
       "enabled": true
     },
     {
+      "symbol": "YDEX",
+      "strategy": "TREND_20_52_22_close_close",
+      "timeframe": "D1",
+      "buy_sell": false,
+      "trailing_stop": "atr",
+      "dynamic_take_profit": false,
+      "range": 300,
+      "enabled": true
+    },
+    {
       "symbol": "SMLT",
       "strategy": "TREND_20_52_22_close_close",
       "timeframe": "D1",
