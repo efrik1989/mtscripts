@@ -1,8 +1,8 @@
 {
   "risk_settings": {
-    "max_open_positions": 4,
+    "max_open_positions": 5,
     "risk_per_trade_pct": 3.0,
-    "max_deposit_share": 0.25
+    "max_deposit_share": 0.20
   },
   "portfolio": [
     {
