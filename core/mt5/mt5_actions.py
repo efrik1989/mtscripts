@@ -76,3 +76,24 @@ class MT5_actions():
         # BUG: По какой-то причине ticks оказывается пустым... Разбираемся.
         ticks = mt5.copy_ticks_range(symbol, start_period, end_period, mt5.COPY_TICKS_INFO)  
         return ticks
+    
+    # Получение позиции инструмента
+    def get_position_info(symbol):
+        try:
+            current_position = mt5.positions_get(symbol=symbol)
+            logger.debug(f"{symbol}: posotion info: {current_position}")
+            if current_position is not None and len(current_position) > 0:
+                position = pd.DataFrame(list(current_position),columns=current_position[0]._asdict().keys())
+                return position
+        except(Exception):
+            logger.exception("Ошибка при получении информации о позиции.")
+
+    def get_symbol_point(symbol):
+        """Получает минимальный шаг цены (point) инструмента из MT5."""
+        try:
+            info = mt5.symbol_info(symbol)
+            if info and info.point > 0:
+                return float(info.point)
+        except Exception as e:
+            logger.warning(f"{symbol}: Не удалось получить point из MT5 ({e}). Используем 0.01")
+        return 0.01

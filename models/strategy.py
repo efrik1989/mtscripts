@@ -1,4 +1,5 @@
-from abc import ABCMeta, abstractmethod, abstractproperty
+from abc import ABCMeta, abstractmethod
+from typing import Optional
 
 import pandas as pd
 import core.app_logger as app_logger
@@ -10,6 +11,8 @@ logger=app_logger.get_logger(__name__)
 class Strategy():
     __metaclass__=ABCMeta
     def __init__(self, period):
+        self.atr_trailing_mult: Optional[float] = None
+        self.breakeven_atr_mult: Optional[float] = None
         self.period = period
         self.indicators = []
         self.take_profit = None
@@ -19,6 +22,7 @@ class Strategy():
         try:    
                 frame = pd.concat([frame, last_bar_frame], ignore_index=True)
                 for indicator in self.indicators:
+                    logger.info(f"{symbol}: Обновление данных индикатора {indicator.name}")
                     frame = indicator.update_values(frame)
                     
                 return frame

@@ -9,21 +9,13 @@ from models.indicator import Indicator
 from indicators.ma import MA
 
 class Bollinger(Indicator):
-    def __init__(self, name, period):
+    def __init__(self, name, period, std: float=1.4):
         super().__init__(name, period)
         self.period = period
-        # self.ma = MA("MA", period, "ema")
+        self.std = std
 
     def update_values(self, frame):
-        logger.info("BB updating frame values...")
-        frame.ta.bbands(length=self.period, std=2, append=True)
-        """frame = self.ma.update_values(frame)
-        std = np.std(np.array(frame['close'])[-self.period:], ddof=1)
-        try:
-            frame['bb_high'] = frame['MA'] + 2 * std
-            frame['bb_low'] = frame['MA'] - 2 * std
-        except(KeyError):
-             logger.error("Отсутствует ключ во фрэйме. Возможно, отсутвтувет расчет связанного индикатора.")
-        """
+        logger.debug("BB updating frame values...")
+        frame.ta.bbands(length=self.period, std=self.std, append=True)
         return frame
     

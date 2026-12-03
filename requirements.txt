@@ -12,3 +12,7 @@ TA-Lib
 matplotlib
 openpyxl
 rich
+moexalgo
+optuna
+pyarrow
+backtrader
