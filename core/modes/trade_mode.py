@@ -55,12 +55,11 @@ class Trade_mode(Mode):
             if not self.open_n_check():
                 # Если ордер не открылся на бирже — сбрасываем self.order, чтобы не блокировать инструмент
                 self.order = None
+                return
             # Передаем рассчитанный прогрессивный объём в объект ордера
             self.order.lots = progressive_lots
             self.order.volume = progressive_lots
             self.order.magic = self.risk_manager.magic_number
-
-            self.open_n_check()
 
     def close_position_signal_checker(self, symbol, close_signal):
         super().close_position_signal_checker()
