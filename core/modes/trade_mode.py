@@ -15,6 +15,10 @@ class Trade_mode(Mode):
 
     def open_position_signal_checker(self, symbol, current_price, signal, atr_value):
         super().open_position_signal_checker()
+
+        if signal not in (None, "NaN", "nan", "") and signal == signal:
+            logger.info(f"{symbol}: Получен сигнал '{signal}' | order={self.order} | buy_sell={self.buy_sell} | locked={self.locker.is_bar_locked}")
+        
         if self.order is not None:
             return
 
@@ -52,15 +56,12 @@ class Trade_mode(Mode):
                 lots=progressive_lots,
                 magic=self.risk_manager.magic_number
             )
+            
             if not self.open_n_check():
                 # Если ордер не открылся на бирже — сбрасываем self.order, чтобы не блокировать инструмент
                 self.order = None
-            # Передаем рассчитанный прогрессивный объём в объект ордера
-            self.order.lots = progressive_lots
-            self.order.volume = progressive_lots
-            self.order.magic = self.risk_manager.magic_number
-
-            self.open_n_check()
+                return
+            
 
     def close_position_signal_checker(self, symbol, close_signal):
         super().close_position_signal_checker()
@@ -108,10 +109,10 @@ class Trade_mode(Mode):
             self.order.open_price = self.get_current_price()
             opened = self.order.open_position()
             if opened:
-                self.locker.is_bar_locked = True
+                self.locker.set_bar_locked(True)
             return opened
         else:
-            self.locker.is_bar_locked = True
+            self.locker.set_bar_locked(True)
             return True
 
     def check_opened_positions(self, symbol):

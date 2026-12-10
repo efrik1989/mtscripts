@@ -40,7 +40,7 @@ class Mode():
         self.is_order_open = mt5_a.check_order(self.symbol)
         self.order = None
         self.locker = Locker()
-        self.locker.is_bar_locked = False
+        self.locker.set_bar_locked(False)
         self.profit = 0
         self.efficiency = 0
         self.orders_count = 0
@@ -98,7 +98,7 @@ class Mode():
                 logger.info("Столбец 'order_id' не существует и будет создан.")
                 
             self.write_in_excell(symbol, frame)
-            locker.is_bar_locked = False
+            locker.set_bar_locked(False)
             return self.check_frame_len(frame)
         return frame
         

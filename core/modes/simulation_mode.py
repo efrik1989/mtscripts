@@ -28,7 +28,7 @@ class Simulation_mode(Mode):
                     logger.info(str(symbol) + ": Risk manager checker: Ok.")
                     self.order = Order(current_price, symbol, self.strategy, atr_value, isBuy=True if signal == "Open_buy" else False)
                     self.order.open_fake_position()
-                    self.locker.is_bar_locked = True
+                    self.locker.set_bar_locked(True)
                     #self.frame = self.position_id_in_frame(self.order, self.frame, self.is_order_open)
 
     # Проверка закрытия сделки buy
