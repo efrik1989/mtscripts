@@ -15,12 +15,16 @@ class Trade_mode(Mode):
 
     def open_position_signal_checker(self, symbol, current_price, signal, atr_value):
         super().open_position_signal_checker()
+        # Нет смысла проверять сигнал каждую секунду если ситуация меняется только с попявлением нового бара.
+        if not self.is_frame_updated:
+            return
 
+        if self.order is not None:
+                return  
+        
         if signal not in (None, "NaN", "nan", "") and signal == signal:
             logger.info(f"{symbol}: Получен сигнал '{signal}' | order={self.order} | buy_sell={self.buy_sell} | locked={self.locker.is_bar_locked}")
         
-        if self.order is not None:
-            return
 
         is_buy_signal = (signal == "Open_buy")
         is_sell_signal = (self.buy_sell is True and signal == "Open_sell")
