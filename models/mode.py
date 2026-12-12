@@ -45,6 +45,7 @@ class Mode():
         self.efficiency = 0
         self.orders_count = 0
         self.profit_orders_count = 0
+        self.is_frame_updated = False
 
         # Получаем уже инициализированный единый Singleton RiskManager
         self.risk_manager = risk_m.RiskManager()
@@ -91,6 +92,7 @@ class Mode():
         last_bar_frame = mt5_a.get_last_bar(symbol, self.timeframe, index)
         if self.is_need_update_lst_bar(symbol, frame, last_bar_frame):
             frame = self.update_frame_startegy(symbol, frame, last_bar_frame, strategy)
+            self.is_frame_updated = True
             # TODO: До делать метод  а то получается он сейчас не делает ничего...
             # frame = self.position_id_in_frame(order, frame, is_order_open)
             if not 'order_id' in frame.columns:
@@ -114,6 +116,7 @@ class Mode():
             if np.array(last_bar_time_frame < last_bar_time):
                 return True
             else:
+                self.is_frame_updated = False
                 return False
         except(AttributeError):
             logger.critical(str(symbol) + ": 1 оr more objects become 'None/Null'")
