@@ -1,5 +1,5 @@
 import argparse
-import os
+from pathlib import Path
 import sys
 import core.global_vars as gv
 
@@ -34,11 +34,11 @@ class Args_parser():
             default=0.25
         )
 
-        parser.add_argument("-c", "--config", help="Path to JSON portfolio config file (Example: configs/portfolio_config.json)", action="store", default=None)
+        parser.add_argument("-c", "--config", type=Path, help="Path to JSON portfolio config file (Example: configs/portfolio_config.json)", action="store", default=None)
         # Символы по умолчанию: "LKOH", "TATN", "SBER", "MAGN", "VTBR", "NLMK", "CHMF", "X5", "MGNT", "YDEX", "OZON"
         parser.add_argument("-s", "--symbols", help="List of instrument symbols. Enter like a strings list(Example: 'LKOH' 'TATN')\n" \
         " Default: 'LKOH', 'TATN', 'SBER', 'MAGN', 'VTBR', 'NLMK', 'CHMF', 'X5', 'MGNT', 'YDEX', 'OZON'", nargs="+", action="store", default=["LKOH"] )
-        parser.add_argument("-d", "--logs_directory", help="Logs store directory.", action="store", default="logs")
+        parser.add_argument("-d", "--logs_directory", type=Path, help="Logs store directory.", action="store", default="logs")
         parser.add_argument("-l", "--logfile", help="Logfile path. Default: '.\\logs\\everything.log'", action="store", default="everything.log")
         parser.add_argument("-ll", "--loglevel", help="Example: DEBUG, INFO, WARNING, ERROR, CRIT.", action="store", default="INFO")
         parser.add_argument("-r", "--range", type=int, help="Range of bar at first analis.", action="store", default=300)
@@ -90,21 +90,21 @@ class Args_parser():
             if any(f in raw_argv or any(arg.startswith(f + "=") for arg in raw_argv) for f in flags)
         }
 
-        args.logfile = args.logs_directory + "\\" + args.logfile
+        args.logfile = args.logs_directory / args.logfile
         gv.global_args = args
 
         self.get_config_from_file(args)
 
         self.greetings_outpupt(gv.global_args)
     
-        self.create_dirs_if_not_exist(args.logs_directory + "\\" + args.monney_mode)
-        self.create_dirs_if_not_exist(args.logs_directory + "\\frames")
+        self.create_dirs_if_not_exist(args.logs_directory / args.monney_mode)
+        self.create_dirs_if_not_exist(args.logs_directory / "frames")
 
         return args
     
-    def create_dirs_if_not_exist(self, path):
+    def create_dirs_if_not_exist(self, path: Path):
         try:
-            os.makedirs(path, exist_ok=True)
+            path.mkdir(parents=True, exist_ok=True)
         except OSError as e:
             print(f"Ошибка при создании директории '{path}': {e}")
 
