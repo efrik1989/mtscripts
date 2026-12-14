@@ -164,8 +164,10 @@ class Mode():
         # convert time in seconds into the 'datetime' format
         df = pd.DataFrame(frame)
         df['time']=pd.to_datetime(df['time'], unit='s')
-        df.to_excel(f"{gv.global_args.logs_directory}\\frames\\out_{symbol}_{self.config.strategy_name}_frame_signal_test.xlsx")
-        logger.info(f"{str(symbol)}: Frames update complete. Frame in: {gv.global_args.logs_directory}\\frames\\out_{symbol}_{self.config.strategy_name}_frame_signal_test.xlsx to manual analis.")
+        output_path = gv.global_args.logs_directory / "frames" / f"out_{symbol}_{self.config.strategy_name}_frame_signal_test.xlsx"
+        df.to_excel(output_path)
+        logger.info(f"{symbol}: Frames update complete. Frame in: {output_path} to manual analis.")
+
         
     def close_position_by_sltp(self, symbol, current_price):
         logger.info(str(symbol) + ": Signal to close position find: SLTP")

@@ -58,6 +58,17 @@ class Trade(trade.Trade):
         self.trade_direction = None  # 'buy', 'sell', or None for no position
         self.position_check()
 
+
+    def position_open(self, buy: bool, sell: bool):
+            if self._trade_allowed and self.trade_direction is None:
+                if buy and not sell:
+                    self.open_buy()
+                    self.position_check()
+    
+                if sell and not buy:
+                    self.open_sell()
+                    self.position_check()
+
     def normalize(self, price: float) -> float:
         """
         This function normalize the price to ensure a precision that is required by the platform

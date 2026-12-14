@@ -60,7 +60,7 @@ def historic_analis_writer(producers):
 
     now = datetime.now()
     frame = queue.set_data_to_frame()
-    frame.to_excel(f"{gv.global_args.logs_directory}\\historic\\Analis_Result_{now.strftime("%d-%m-%Y_%H_%M_%S")}.xlsx")
+    frame.to_excel({gv.global_args.logs_directory} / "historic" / f"Analis_Result_{now.strftime("%d-%m-%Y_%H_%M_%S")}.xlsx")
     
 def symbols_workers_start(producers):
     if len(args.instrument_configs) != 0:

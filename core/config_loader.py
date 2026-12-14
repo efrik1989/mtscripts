@@ -1,5 +1,6 @@
 import json
-import os
+from pathlib import Path
+from typing import Union
 from dataclasses import dataclass
 from typing import List, Tuple, Any
 from models.strategy_enum import Strategy
@@ -43,12 +44,13 @@ class ConfigLoader:
         return default_val
 
     @staticmethod
-    def load_from_json(config_path: str, cli_args) -> Tuple[List[InstrumentConfig], RiskConfig]:
-        if not os.path.exists(config_path):
-            raise FileNotFoundError(f"Файл конфигурации не найден: {config_path}")
+    def load_from_json(config_path: Union[str, Path], cli_args) -> Tuple[List[InstrumentConfig], RiskConfig]:
+        path = Path(config_path)
+        if not path.is_file():
+            raise FileNotFoundError(f"Файл конфигурации не найден: {path}")
 
-        with open(config_path, "r", encoding="utf-8") as f:
-            data = json.load(f)
+        data = json.loads(path.read_text(encoding="utf-8"))
+
 
         # 1. Настройки риска: CLI -> JSON -> Default из args_parser
         risk_data = data.get("risk_settings", {})
