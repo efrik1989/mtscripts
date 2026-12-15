@@ -391,6 +391,7 @@ class Trade(trade.Trade):
         self,
         symbol: str,
         trailing_points: float,
+        min_profit_points=0.0,
         breakeven_trigger_pts: float = None,
         commission_pct: float = 0.0657
     ):
