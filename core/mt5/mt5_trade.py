@@ -434,6 +434,7 @@ class Trade(trade.Trade):
         """Безопасно обновляет Stop Loss, сохраняя текущий Take Profit."""
         request = {
             "action": Mt5.TRADE_ACTION_SLTP,
+            "symbol": self.symbol,
             "position": position_ticket,
             "sl": float(new_sl),
             "tp": float(tp) if tp else 0.0,
