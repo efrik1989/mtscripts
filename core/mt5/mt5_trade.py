@@ -1,5 +1,5 @@
 import math
-import MetaTrader5 as Mt5
+from mt5linux import MetaTrader5 as Mt5
 import mt5.mt5_actions
 from abstractEasyT import trade
 import core.app_logger as app_logger

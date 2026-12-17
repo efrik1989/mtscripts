@@ -2,7 +2,8 @@ import pandas as pd
 from pandas.plotting import register_matplotlib_converters
 
 register_matplotlib_converters()
-import MetaTrader5 as mt5
+from mt5linux import MetaTrader5 as mt5
+mt5 = MetaTrader5(host="localhost", port=8001)
 from models.timframe_enum import Timeframe
 import core.app_logger as app_logger
 
@@ -13,8 +14,10 @@ class MT5_actions():
         pass
 
     def init_MT5():
+
+        
         # connect to MetaTrader 5
-        if not mt5.initialize("C:\\Program Files\\FINAM MetaTrader 5\\terminal64.exe"):
+        if not mt5.initialize():
             logger.critical("initialize(): failed")
         
         # request connection status and parameters,0000
